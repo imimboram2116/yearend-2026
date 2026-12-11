@@ -505,6 +505,8 @@ let data = {};
 let step = 0;           // 0..STEPS.length (마지막 = 확인 화면)
 let dirty = false;      // 서버에 아직 안 올라간 변경
 let submitted = false;
+let everSubmitted = false;  // 한 번이라도 제출한 적 있는지 (슬랙에 '다시 제출'로 알릴지)
+let resubmit = false;
 let saving = false;
 
 // ---------- 저장 ----------
@@ -609,6 +611,7 @@ $('startBtn').onclick = async () => {
     if (email && email !== data.email) { data.email = email; dirty = true; }  // 새로 적은 주소가 있으면 그걸로
     else if (!email && data.email) $('email').value = data.email;
     submitted = out.status === '제출';
+    everSubmitted = submitted || out.status === '제출 후 수정 중';
     setStatus(out.isNew ? '새로 시작' : (submitted ? '제출됨 ' : '저장됨 ') + hhmm(out.updatedAt));
     try { localStorage.setItem('together-2026:last', name); } catch (e) {}
     buildForm();
@@ -947,7 +950,9 @@ async function submit() {
   $('nextBtn').disabled = true;
   try {
     while (saving) await new Promise(r => setTimeout(r, 200));
-    const out = await saveServer('submit', favPages().length ? {} : { mail: true });
+    resubmit = everSubmitted;
+    const out = await saveServer('submit', favPages().length ? {} : { mail: true, again: resubmit });
+    everSubmitted = true;
     startFav(out.submittedAt);
   } catch (e) {
     $('submitErr').textContent = e.message + ' 잠시 뒤 다시 눌러 주세요.';
@@ -965,7 +970,7 @@ function showDone(at) {
   document.body.scrollTo(0, 0);
 }
 $('editBtn').onclick = () => go(0);
-$('favAgainBtn').onclick = () => startFav();
+$('favAgainBtn').onclick = () => { resubmit = true; startFav(); };
 
 // ---------- 제출 후 최애 뽑기: 작품, 인물 따로 1~3위 (2026-12-02 람보님 요청) ----------
 const FAV = [
@@ -1034,7 +1039,7 @@ function showFav(i, at) {
       $('favMsg').textContent = '저장 중...';
       try {
         while (saving) await new Promise(r => setTimeout(r, 200));
-        const out = await saveServer('submit', { mail: true });  // 제출 상태 그대로 두려고 submit으로 저장 (제출 시각은 지금으로 바뀜)
+        const out = await saveServer('submit', { mail: true, again: resubmit });  // 제출 상태 그대로 두려고 submit으로 저장 (제출 시각은 지금으로 바뀜)
         showDone(out.submittedAt);
       } catch (e) { $('favMsg').textContent = '저장하지 못했어요. 다시 눌러 주세요'; $('favNext').disabled = false; }
     };
