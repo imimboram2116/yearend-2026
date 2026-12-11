@@ -64,6 +64,8 @@ body.darkbg .stepbox .lead{color:#e6ddd3}  /* 제목 아래 설명: 밝은 배�
 .stepbox[data-step="3"] :is(h2,.eyebrow){color:#fde7a6}  /* 7월부터 9월까지 (Figma 776-68) */
 .stepbox[data-step="4"] :is(h2,.eyebrow){color:#8e523c}  /* 10월부터 12월까지 (Figma 776-101) */
 #login .lead{font-size:14px}
+#login{margin-top:-32px}  /* 화면 위 여백 63px → 31px (2026-12-11 람보님 요청, 절반) */
+#login .lead{margin-bottom:2px}  /* 안내 문구 아래부터 이름 칸까지 44px → 22px (절반) */
 .stepbox[data-step="10"] :is(h2,.eyebrow){color:#fef3a1}
 /* 공연: 1~3위 줄 (순위 글씨를 끌어 순서 바꾸기) */
 .rank3{display:flex;flex-direction:column;gap:8px;margin-top:8px}
@@ -284,8 +286,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxd3U-zIoXR4BhS9PPKho56
 // 한 장짜리 그림은 경로만, 카드 뒤에 겹치는 장면은 { bg, height, overlap, layers } 로 적는다.
 //   overlap: 카드 아래쪽과 겹치는 높이(gap 이면 카드 아래로 띄우는 거리), layers: 장면 안 위치(left, top, w, h)와 그림 자르기(imgTop, imgH)
 const ILLUST = {
-  login: { gap: -24, height: 284, layers: [
-    { src: 'img/start.png', left: 55, top: 0, w: 279, h: 284, imgTop: '0.09%', imgH: '120.17%' },
+  login: { gap: -24, height: 300, layers: [  // 위 여백을 줄여 생긴 아래 빈 곳을 채우되 잔디, 글씨는 안 보이게. 그림 크기는 그대로 (284 × 120.17% = 341px)
+    { src: 'img/start.png', left: 55, top: 0, w: 279, h: 300, imgTop: '0.09%', imgH: '113.76%' },
   ] },
   step0: { fixTop: 11.5, bg: '#fdf6ed', height: 644, overlap: 447, layers: [
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
