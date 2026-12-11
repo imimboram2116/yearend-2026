@@ -248,10 +248,10 @@ select:invalid{color:var(--sub)}
 
   <!-- 완료 -->
   <section id="done" class="hidden">
-    <div class="eyebrow">같이하면 더 재밌는</div>
+    <div class="eyebrow">2026 연말결산</div>
     <h1>제출 완료</h1>
     <p class="lead" id="doneMsg"></p>
-    <button class="btn ghost" id="editBtn" type="button">답 고치기</button>
+    <button class="btn ghost" id="editBtn" type="button">수정하기</button>
     <button class="btn ghost hidden" id="favAgainBtn" type="button">최애 다시 고르기</button>
     <img class="illust hidden" data-illust="done" alt="" style="margin-top:24px">
   </section>
@@ -954,7 +954,7 @@ function showDone(at) {
   $('done').classList.remove('hidden');
   setBg('');
   const t = new Date(at);
-  $('doneMsg').textContent = `${me.name}님, ${t.getMonth() + 1}월 ${t.getDate()}일 ${hhmm(at)}에 제출됐어요. 녹음 전까지 같은 이름과 비밀번호로 들어와서 고칠 수 있어요. 고친 뒤에는 다시 최종 제출을 눌러 주세요.`;
+  $('doneMsg').textContent = `${me.name}님, ${t.getMonth() + 1}월 ${t.getDate()}일 ${hhmm(at)}에 제출됐어요. 언제든지 이름과 비밀번호만 있으면 수정할 수 있어요. ${data.email ? '수정한 후에는 최종 제출을 누르면 다시 메일로 전송돼요.' : '수정한 후에는 최종 제출을 눌러 주세요.'}`;
   $('favAgainBtn').classList.toggle('hidden', !favPages().length);
   document.body.scrollTo(0, 0);
 }
